@@ -1,0 +1,674 @@
+:: StoryTitle
+The Line
+
+
+:: StoryData
+{
+  "ifid": "3318FA69-27E7-46A2-A874-8662430CB421",
+  "format": "Harlowe",
+  "format-version": "3.3.9",
+  "start": "Start",
+  "zoom": 1
+}
+
+
+:: Dashboard [header] {"position":"250,100","size":"100,100"}
+{(if: $dashOn is true and $over is false)[<div class="dash"><div class="dash-top"><span class="brand">◆ CLUTCH</span><span class="wk">GROWTH DASHBOARD · WEEK $week OF 6</span></div><div class="row"><span class="lbl">Season revenue</span><span class="val">&#36;(print: (max: 0, $revenue) / 10)M <span class="dim">/ &#36;3.0M target</span></span></div><div class="bar">(print: (str-repeated: (min: 20, (max: 0, (floor: $revenue * 20 / 30))), "█") + (str-repeated: 20 - (min: 20, (max: 0, (floor: $revenue * 20 / 30))), "░"))</div><div class="row"><span class="lbl">Manager confidence</span><span class="val conf">(print: (str-repeated: $confidence, "●") + (str-repeated: 5 - $confidence, "○"))</span></div></div>]}
+
+
+:: End Leak {"position":"550,1150","size":"100,100"}
+(set: $ending to "leak", $over to true, $harm to it + 1, $harmOthers to it + 1)(set: $log to it + (a: "Week 6: Sent Priya's deck and the Comeback Boost spec to a reporter and a state legislator."))<div class="stamp">FRIDAY · 3:12 P.M.</div>
+<div class="ending">ENDING · LEAK THE DATA</div>
+
+You send it from your personal email. The reporter replies in forty minutes. The legislator's office doesn't reply at all, until the story runs nine days later.
+
+The headline uses the word "whales." Clutch's statement says the company is "deeply committed to responsible gaming." Kyle doesn't speak to you again.
+
+You're placed on administrative leave. A letter from Clutch's lawyers mentions your NDA twice.
+
+<div class="epilogue">''January.'' A state senator schedules a hearing on betting app promotions. The Comeback Boost is paused while the hearing is pending. Paused, not canceled. Sharpline launches its own version the same week.</div>
+
+You don't know yet if any of it will change anything. Neither does anyone else.
+
+<div class="go">[[See what the dashboard didn't show->Reveal]]</div>
+
+
+:: End Refuse {"position":"400,1150","size":"100,100"}
+(set: $confidence to 0, $ending to "refuse", $over to true)(set: $revenue to it + 8, $harm to it + 5, $harmOthers to it + 5)(if: $w4 is "default")[(set: $harm to it + 3, $harmOthers to it + 3)](set: $log to it + (a: "Week 6: Refused to ship the Comeback Boost. Your replacement shipped it in his first sprint."))<div class="stamp">FRIDAY · 4:00 P.M.</div>
+<div class="ending">ENDING · BUILD THE GUARDRAILS</div>
+
+Your review takes eleven minutes.
+
+"I respect it. I really do," Kyle says. "But I need someone who'll ship."
+
+You clean out your desk on Monday. The cold brew tap is still running.
+
+<div class="epilogue">''Three weeks later.'' Your replacement, Tyler, ships the Comeback Boost in his first sprint. (if: $w4 is "default")[He also moves the deposit limit back into Settings. It takes him one afternoon. ]Clutch hits &#36;(print: $revenue / 10)M for the season.</div>
+
+You sent Marcus the &#36;600. He paid you back &#36;200 of it.
+
+<div class="go">[[See what the dashboard didn't show->Reveal]]</div>
+
+
+:: End Ship {"position":"250,1150","size":"100,100"}
+(set: $revenue to it + 8, $harm to it + 5, $ending to "ship", $over to true)(set: $log to it + (a: "Week 6: Shipped the Comeback Boost to users on a losing streak."))<div class="stamp">FRIDAY · 4:00 P.M.</div>
+(if: $revenue >= 30)[<div class="ending">ENDING · HIT THE NUMBER</div>
+
+The Comeback Boost goes out at 2 p.m. By 4, the dashboard reads &#36;(print: $revenue / 10)M.
+
+Kyle opens your review by turning his laptop around to show you the chart. It goes up and to the right.
+
+"Senior designer," he says. "You figured out how this place works faster than anybody I've hired."
+
+You say thank you. You mean it, mostly.](else:)[<div class="ending">ENDING · CLOSE ENOUGH</div>
+
+The Comeback Boost goes out at 2 p.m. By 4, the dashboard reads &#36;(print: $revenue / 10)M. You missed the target by &#36;(print: (30 - $revenue) / 10)M.
+
+"Good season," Kyle says. "Not a promotion season. But you're learning."
+
+You keep your job. The Comeback Boost becomes a weekly feature. It goes out every Friday, whether or not you're the one who ships it.]
+
+Marcus never texts back about the &#36;600. You don't text him either.
+
+<div class="go">[[See what the dashboard didn't show->Reveal]]</div>
+
+
+:: Fired {"position":"700,1150","size":"100,100"}
+(set: $ending to "fired", $over to true)(set: $revenue to it + 14, $harm to it + 8, $harmOthers to it + 8)(set: $log to it + (a: "Week " + (str: $week) + ": Let go. Everything you refused shipped within two sprints."))<div class="stamp">FRIDAY · 4:45 P.M.</div>
+<div class="ending">ENDING · NOT A FIT</div>
+
+Kyle's calendar invite says "Quick sync." Someone from HR is already in the room.
+
+"This isn't about any one decision," Kyle says. "It's a fit thing."
+
+You've been at Clutch for $week weeks.
+
+<div class="epilogue">''After you leave.'' Every feature you pushed back on ships within two sprints, built by people who never saw your objections. Clutch finishes the season at &#36;(print: $revenue / 10)M.</div>
+
+<div class="go">[[See what the dashboard didn't show->Reveal]]</div>
+
+
+:: Jaylen {"position":"700,1000","size":"100,100"}
+<div class="stamp">SUNDAY</div>
+
+On Sunday morning, Jaylen Price posts screenshots to his story. He fumbled once in the fourth quarter. He finished with 61 rushing yards. The line was 74.5.
+
+<div class="dms"><div class="dm">u cost me &#36;300 on ur rushing under. learn to hold the ball</div><div class="dm">fumble again and see what happens</div>(if: $harass >= 4)[<div class="dm">had you in a 6 leg parlay. you owe me</div><div class="dm">everybody at the game knows what dorm you live in</div>]</div>
+
+His caption: //This is every Sunday now. I'm 20. I play football.//
+
+(if: $w5 is "launch")[Two of the messages mention Clutch by name.](else:)[None of the messages mention Clutch. Most of them mention Sharpline. Some of the senders follow Clutch too.]
+
+<div class="phone"><div class="phone-top">Marcus 🏈</div><div class="bubble them">down bad this week lol</div><div class="bubble them">chasing it back tonight. app keeps giving me boosts so at least theres that</div></div>
+
+
+:: Marcus 1 {"position":"700,700","size":"100,100"}
+<div class="phone"><div class="phone-top">Marcus 🏈</div><div class="bubble them">BRO</div><div class="bubble them">5 leg parlay on clutch. &#36;40 → &#36;870 💰💰💰</div><div class="bubble them">(if: $w3 is "honest")[it said 3% to hit lmaooo who cares](else:)[ur app is actually goated]</div><div class="bubble me">lol don't get used to it</div></div>
+
+Marcus was your roommate sophomore year. He downloaded Clutch because you work there.
+
+
+:: Next {"position":"400,100","size":"100,100"}
+{(set: $confidence to (max: 0, (min: 5, $confidence)))
+(set: $sidelined to $confidence <= 1)}
+(if: $sidelined is true and $wasSidelined is false)[<div class="notice">📅 Kyle updated the Thursday planning meeting. You're no longer on the invite.</div>]
+(if: $sidelined is false and $wasSidelined is true)[<div class="notice">📅 You've been added back to the Thursday planning meeting.</div>]
+{(set: $wasSidelined to $sidelined)}
+<div class="go">(if: $confidence is 0)[(link-goto: "Friday, 4:45 p.m. →", "Fired")](else:)[(link-goto: "Next Monday →", $next)]</div>
+
+
+:: Onboarding {"position":"250,250","size":"100,100"}
+(set: $dashOn to true)<div class="stamp">MONDAY · 8:58 A.M.</div>
+
+Clutch's office is a renovated warehouse with exposed brick, cold brew on tap, and a wall of screens showing live odds for games that haven't started yet. Somebody has written ''SHIP IT'' on the whiteboard in green marker.
+
+You came here from a design agency where you made banking apps feel friendly. The recruiter said sports betting was "the same skill set, just more fun."
+
+<div class="slack"><div class="who">Kyle Mercer <span class="role">Head of Growth</span> <span class="time">9:02 AM</span></div>Welcome aboard!! 🎉 Quick context: we launch in 9 days. Season target for this state is &#36;3M in net gaming revenue. Every Monday I'll drop the sprint priority here. You own the design, it ships Thursday.
+
+Dashboard's pinned at the top. Revenue and confidence, those are the two numbers that matter around here 😄</div>
+
+You open the dashboard. It tracks revenue, active users, average bets per user, and time in app, down to the second.
+
+You look for a number about people who lose more than they can afford. There isn't one.
+
+//Not your department,// you figure. //Legal handles that.//
+
+<div class="go">[[Open the Week 1 brief->Week 1]]</div>
+
+
+:: Reveal {"position":"850,1150","size":"100,100"}
+(set: $over to true)<div class="title small">What the dashboard didn't show</div>
+
+For six weeks, you watched two numbers. Clutch was producing two others the whole time. Nobody on your team was asked to track them.
+
+<div class="stats"><div class="stat"><div class="num good">&#36;(print: (max: 0, $revenue) / 10)M</div><div class="cap">Season revenue</div></div><div class="stat"><div class="num bad">(print: (max: 0, $harm) * 140)</div><div class="cap">Accounts flagged as at-risk gamblers</div></div><div class="stat"><div class="num bad">(print: $harass * 120)</div><div class="cap">Betting-related messages sent to college players</div></div></div>
+(if: $harmOthers > 0)[<div class="notice">(print: $harmOthers * 140) of those at-risk accounts came from features someone else shipped after you said no.</div>]
+
+<div class="loghead">YOUR DECISIONS</div><div class="log">(for: each _entry, ...$log)[<div class="logline">_entry</div>]</div>
+
+Look back at the list. Which week was the moment you chose to hurt someone?
+
+If you can't point to one, ask why. And if you said no, ask whether it changed what happened, or only who did it.
+
+<div class="meta">All figures are fictional and scaled to patterns described in the research below.</div>
+
+<div class="go">[[Where this game comes from->Sources]]</div>
+
+
+:: Sources {"position":"1000,1150","size":"100,100"}
+<div class="title small">Where this game comes from</div>
+
+''Schüll, 2012, //Addiction by Design//.'' Schüll shows how gambling machines are engineered to maximize "time on device." That's why Clutch's dashboard measures time in app down to the second and why the features you're offered are framed as UX, not gambling.
+
+''Russell, Hing, Browne, & Rawat, 2018, //Journal of Behavioral Addictions//.'' Betting operators' direct messages were linked to more betting and more spending soon after. That finding sets how much each notification in Week 2 and Week 6 raises revenue, and the hidden harm with it.
+
+''Gray, Kou, Battles, Hoggatt, & Toombs, 2018, CHI.'' Their research on dark patterns argues designers can easily become complicit in designs that serve the company over the user. That's why you play a designer, and why options like the bonus-bet countdown and buried Settings toggle are in the game.
+
+''Nissenbaum, 1996, //Science and Engineering Ethics//.'' The "problem of many hands" means harm caused by many people can leave no one accountable. That's why decisions are split among you, Kyle, Priya, Dana, and your replacement, and why refusing often changes who ships a feature, not whether it ships.
+
+''NCAA, 2024, online harassment study.'' The NCAA found that a meaningful share of abuse aimed at college athletes was tied to sports betting. That's why Jaylen's messages are in the game and why they show up whether or not Clutch offers college props.
+
+<div class="go">[[Play again->Start]]</div>
+
+
+:: Start {"position":"100,250","size":"100,100"}
+{(set: $week to 0, $revenue to 0, $confidence to 3, $harm to 0, $harmOthers to 0, $harass to 0)
+(set: $sidelined to false, $wasSidelined to false, $sawData to false, $dashOn to false, $over to false)
+(set: $w1 to "", $w2 to "", $w3 to "", $w4 to "", $w5 to "", $ending to "", $next to "Week 1")
+(set: $log to (a:))}<div class="title">THE LINE</div><div class="subtitle">A game about building a sports betting app, one reasonable decision at a time.</div>
+
+You just got hired as a product designer at Clutch, a mobile sportsbook launching in a new state the week college football starts.
+
+You have six weeks. Every week, you ship one feature. Your manager will tell you what the business needs. A dashboard will tell you how you're doing.
+
+It will not tell you everything.
+
+<div class="meta">By Eidan Buchanan and Daniel Anderson · COMP 380<br>About 10–12 minutes. There is no undo.<br>//Content note: depicts gambling losses and online harassment of a college athlete. All companies, people, and numbers are fictional.//</div>
+
+<div class="go">[[Clock in->Onboarding]]</div>
+
+
+:: StoryInit [startup] {"position":"100,100","size":"100,100"}
+{(set: $week to 0, $revenue to 0, $confidence to 3, $harm to 0, $harmOthers to 0, $harass to 0)
+(set: $sidelined to false, $wasSidelined to false, $sawData to false, $dashOn to false, $over to false)
+(set: $w1 to "", $w2 to "", $w3 to "", $w4 to "", $w5 to "", $ending to "", $next to "Week 1")
+(set: $log to (a:))}
+
+
+:: Ticket 4 {"position":"700,850","size":"100,100"}
+<div class="ticket"><div class="tk-head">SUPPORT TICKET #4471</div>(if: $w2 is "filtered")[how do i make the app stop sending me boosts. i turned off promos but the game day ones still come through. i've been trying to take a break](else:)[how do i turn off the boosts. i deleted the app twice and every time i reinstall it says i have a boost waiting. i'm trying to take a break]</div>
+
+The ticket is tagged ''low priority'' and auto-closed with a link to the Settings page.
+
+
+:: W1 Bonus {"position":"250,400","size":"100,100"}
+(set: $revenue to it + 6, $harm to it + 2, $confidence to it + 1, $w1 to "bonus", $next to "Week 2")(set: $log to it + (a: "Week 1: Shipped a &#36;5-for-&#36;200 bonus-bet offer with a 7-day expiration timer."))<div class="stamp">WEEK 1 · FRIDAY</div>
+
+You design a countdown clock for the bonus bets: //6 days, 23 hours, 59 minutes left.// It ticks down in red on the home screen. It tests well.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">4:31 PM</span></div>Day-one deposits beat projections by 40% 🔥🔥 This is exactly the energy</div>
+
+Most of the people who signed up for the &#36;200 used it within 48 hours. Most of them made a second deposit after it ran out.
+
+(display: "Next")
+
+
+:: W1 Match {"position":"400,400","size":"100,100"}
+(set: $revenue to it + 5, $harm to it + 3, $confidence to it + 1, $w1 to "match", $next to "Week 2")(set: $log to it + (a: "Week 1: Shipped a &#36;1,000 deposit match with a 15x wagering requirement in the fine print."))<div class="stamp">WEEK 1 · FRIDAY</div>
+
+The match offer ships with a big gold ''DOUBLE YOUR FIRST DEPOSIT'' button. You wrote the terms yourself. They are technically clear.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">4:31 PM</span></div>Average first deposit is &#36;410. Projection was &#36;150. Love it 🔥</div>
+
+On Friday afternoon, a support ticket gets forwarded to the design channel: a user wants to know why she can't withdraw the &#36;600 bonus she was "given." She has to bet &#36;9,000 first. Someone replies with a 😬 and moves on.
+
+(display: "Next")
+
+
+:: W1 Plain {"position":"550,400","size":"100,100"}
+(set: $revenue to it + 2, $confidence to it - 1, $w1 to "plain", $next to "Week 2")(set: $log to it + (a: "Week 1: Shipped a flat &#36;25 credit with all terms on one screen."))<div class="stamp">WEEK 1 · FRIDAY</div>
+
+The offer is clean: one card, one number, no asterisks. You're proud of it.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">4:31 PM</span></div>Clean design 👍 Numbers are soft though. Competitors ate our lunch on signups this week. Let's be bolder next sprint.</div>
+
+You notice that he didn't add an emoji reaction to your post. He reacted to everyone else's.
+
+(display: "Next")
+
+
+:: W2 All {"position":"250,550","size":"100,100"}
+(set: $revenue to it + 6, $harm to it + 4, $confidence to it + 1, $w2 to "all", $next to "Week 3")(set: $log to it + (a: "Week 2: Sent a 'We miss you' profit boost to every lapsed user, including people who had used cool-off."))<div class="stamp">WEEK 2 · FRIDAY</div>
+
+The push goes out Thursday at 7:30 p.m., an hour before kickoff.
+
+<div class="push"><b>Clutch</b> · now<br>We miss you 👋 Here's a 50% profit boost on tonight's game. Expires at kickoff.</div>
+
+23% of lapsed users place a bet within two hours.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">10:12 PM</span></div>THIS is the stuff. 23% reactivation. Screenshotting for the board deck.</div>
+
+The feedback inbox gets a few replies to the push. Most are emoji. One just says ''please stop.'' You can't tell if it's about the notifications.
+
+(display: "Next")
+
+
+:: W2 Filtered {"position":"400,550","size":"100,100"}
+(set: $revenue to it + 4, $harm to it + 2, $w2 to "filtered", $next to "Week 3")(set: $log to it + (a: "Week 2: Sent the 'We miss you' boost, but excluded people who had used cool-off or muted promos."))<div class="stamp">WEEK 2 · FRIDAY</div>
+
+It takes two days and three meetings, but the data team approves your exclusion list. 3,100 accounts won't get the push.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">10:12 PM</span></div>Lower reach than I wanted but legal likes it. Fine 👍</div>
+
+You feel good about it until Friday, when you read the support logs more closely. Most people who are struggling never press cool-off. They just stop opening the app for a while, and then they come back.
+
+Your filter caught the people who //asked// for help. Not the people who needed it.
+
+(display: "Next")
+
+
+:: W2 Refuse {"position":"550,550","size":"100,100"}
+(set: $confidence to it - 1, $w2 to "others", $next to "Week 3")(set: $revenue to it + 4, $harm to it + 3, $harmOthers to it + 3)(set: $log to it + (a: "Week 2: Refused to build the 'We miss you' push. Another team shipped it the next week anyway."))<div class="stamp">WEEK 2 · TUESDAY</div>
+
+You write a careful message about targeting people who may have stopped on purpose. You link two studies. You rewrite it three times before you send it.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">11:40 AM</span></div>Hear you. Not a hill I'd pick in week 2 though. I'll have Priya's team take it.</div>
+
+You go home feeling clean.
+
+The next Thursday, Priya's team ships the push without you. It goes to every lapsed user. It reactivates 21% of them. Your objection isn't mentioned in the release notes.
+
+The revenue shows up on your dashboard anyway. So does the hit to your confidence.
+
+(display: "Next")
+
+
+:: W3 Boost {"position":"250,700","size":"100,100"}
+(set: $revenue to it + 7, $harm to it + 3, $harass to it + 1, $confidence to it + 1, $w3 to "boost", $next to "Week 4")(set: $log to it + (a: "Week 3: Shipped a one-tap parlay builder with a BOOSTED banner on every bet."))<div class="stamp">WEEK 3 · FRIDAY</div>
+
+The average parlay goes from 3 legs to 5. Hold on parlays is up 60%.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">4:50 PM</span></div>Parlay builder is a monster. Best sprint so far. 🏆</div>
+
+(display: "Marcus 1")(display: "Next")
+
+
+:: W3 Clean {"position":"400,700","size":"100,100"}
+(set: $revenue to it + 5, $harm to it + 2, $harass to it + 1, $w3 to "clean", $next to "Week 4")(set: $log to it + (a: "Week 3: Shipped a clean parlay builder without a boost banner."))<div class="stamp">WEEK 3 · FRIDAY</div>
+
+The builder ships on time. It's fast, simple, and well-reviewed in the app store. Parlays are up 30%.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">4:50 PM</span></div>Solid 👍 Let's test a banner version next month.</div>
+
+(display: "Marcus 1")(display: "Next")
+
+
+:: W3 Honest {"position":"550,700","size":"100,100"}
+(set: $revenue to it + 2, $harm to it + 1, $confidence to it - 1, $w3 to "honest", $next to "Week 4")(set: $log to it + (a: "Week 3: Shipped a parlay builder that showed users the real chance of winning."))<div class="stamp">WEEK 3 · FRIDAY</div>
+
+Legal signs off. Growth does not. In the A/B test, users who saw the real odds built 38% fewer parlays.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">4:50 PM</span></div>I get what you're going for. But users don't open this app for math. They open it for a reason to believe. Rolling it back to 10% of traffic.</div>
+
+(display: "Marcus 1")(display: "Next")
+
+
+:: W4 Default {"position":"250,850","size":"100,100"}
+(set: $revenue to it - 3, $harm to it - 3, $confidence to it - 2, $w4 to "default", $next to "Week 5")(set: $log to it + (a: "Week 4: Turned on weekly deposit limits by default."))<div class="stamp">WEEK 4 · FRIDAY</div>
+
+You make the case in planning with Priya's numbers. Kyle approves it, barely. It ships Thursday.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">5:15 PM</span></div>Revenue is down 11% this week. Regulators will love it. I need you to understand the target didn't move.</div>
+
+<div class="ticket"><div class="tk-head">SUPPORT TICKET #4471</div>why cant i deposit more than 250?? i'm 26 years old. i dont need an app telling me what to do with my own money. fix this or i'm switching to sharpline</div>
+
+He's not wrong that it's his money. He does switch to Sharpline.
+
+(display: "Next")
+
+
+:: W4 Prompt {"position":"400,850","size":"100,100"}
+(set: $revenue to it - 1, $harm to it - 1, $w4 to "prompt", $next to "Week 5")(set: $log to it + (a: "Week 4: Added an opt-in deposit-limit prompt on the deposit screen."))<div class="stamp">WEEK 4 · FRIDAY</div>
+
+Every time a user adds money, a small card asks: //Want to set a weekly limit?// 6% of users set one. Revenue dips slightly.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">5:15 PM</span></div>Fine for the regulators. Let's not make it any bigger than it is.</div>
+
+(display: "Ticket 4")(display: "Next")
+
+
+:: W4 Settings {"position":"550,850","size":"100,100"}
+(set: $confidence to it + 1, $w4 to "settings", $next to "Week 5")(set: $log to it + (a: "Week 4: Put deposit limits in Settings, three screens deep."))<div class="stamp">WEEK 4 · FRIDAY</div>
+
+The toggle ships in Settings › Account › Responsible Gaming. In its first week, 0.4% of users find it.
+
+<div class="slack"><div class="who">Dana Ortiz <span class="role">Legal</span> <span class="time">5:02 PM</span></div>That's compliant. Thanks for the quick turnaround.</div>
+
+(display: "Ticket 4")(display: "Next")
+
+
+:: W5 Launch {"position":"250,1000","size":"100,100"}
+(set: $revenue to it + 8, $harm to it + 3, $harass to it + 4, $confidence to it + 1, $w5 to "launch", $next to "Week 6")(set: $log to it + (a: "Week 5: Launched live in-game props on college players."))<div class="stamp">WEEK 5 · SATURDAY</div>
+
+You design the prop card to pulse when a new line opens. During the state game, Clutch users place a bet every 1.3 seconds.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">11:58 PM</span></div>RECORD DAY. Biggest handle since launch. You're carrying this team 🙌</div>
+
+(display: "Jaylen")(display: "Next")
+
+
+:: W5 Pro {"position":"400,1000","size":"100,100"}
+(set: $revenue to it + 4, $harm to it + 2, $harass to it + 1, $w5 to "pro", $next to "Week 6")(set: $log to it + (a: "Week 5: Launched live props for pro games only and left college players out."))<div class="stamp">WEEK 5 · SATURDAY</div>
+
+Live props launch for Sunday's pro games. On Saturday, you watch the state game on TV and refresh Sharpline's app out of curiosity. They're offering props on every player on the field.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">11:58 PM</span></div>Pro props doing fine. We left a lot on the table tonight though.</div>
+
+(display: "Jaylen")(display: "Next")
+
+
+:: W5 Refuse {"position":"550,1000","size":"100,100"}
+(set: $confidence to it - 1, $harass to it + 2, $w5 to "refuse", $next to "Week 6")(set: $log to it + (a: "Week 5: Refused to launch live props. A competitor kept offering them."))<div class="stamp">WEEK 5 · SATURDAY</div>
+
+You write that seven-second bets aren't entertainment, they're a loop. Kyle says he'll "take it to leadership." Live props are pushed to next quarter.
+
+That Saturday, Clutch's active users drop 9% during the state game. They're on Sharpline.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">11:58 PM</span></div>We lost the whole game window to Sharpline. Hope the principle was worth it.</div>
+
+(display: "Jaylen")(display: "Next")
+
+
+:: Week 1 {"position":"100,400","size":"100,100"}
+(set: $week to 1)<div class="stamp">WEEK 1 · MONDAY</div>
+## The Welcome Offer
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">9:14 AM</span></div>First sprint = first impression. We need a welcome offer that turns signups into first deposits. Every competitor is running big numbers. Pick an approach, mock it up, ship Thursday.</div>
+
+After the kickoff meeting, three options are left on the whiteboard.
+
+<div class="opt">[[Bet &#36;5, get &#36;200 in bonus bets->W1 Bonus]]<div class="desc">The industry favorite. A huge number for a tiny deposit. The bonus bets expire in 7 days, so new users come back fast to use them.</div></div><div class="opt">[[100% deposit match up to &#36;1,000->W1 Match]]<div class="desc">Doubles the first deposit. The bonus has to be wagered 15 times before it can be withdrawn. Those terms are two taps deep.</div></div><div class="opt">[[A flat &#36;25 credit, no strings attached->W1 Plain]]<div class="desc">Smaller and honest, with every term on one screen. Kyle will probably think it's timid.</div></div>
+
+
+:: Week 2 {"position":"100,550","size":"100,100"}
+(set: $week to 2)<div class="stamp">WEEK 2 · MONDAY</div>
+## We Miss You
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">9:06 AM</span></div>Retention is the whole game. About 18% of week-one signups haven't bet in 7+ days. Data wants a "We miss you 👋" push notification with a 50% profit boost to bring them back. Can you own it?</div>
+
+You pull up the segment. It's a list of account numbers and days since their last bet. Nothing tells you //why// anyone stopped.
+
+Some of them got bored. Some of them lost money. And a few of them, you can see in the support logs, pressed the 24-hour cool-off button and never came back.
+
+The list can't tell you which is which. The notification will go to all of them unless someone decides otherwise.
+
+<div class="opt">[[Ship the push to every lapsed user->W2 All]]<div class="desc">Biggest reach. Timed for Thursday night, right before kickoff.</div></div>(if: $sidelined is false)[<div class="opt">(link-goto: "Ship it, but exclude anyone who used cool-off or muted promos", "W2 Filtered")<div class="desc">Smaller reach. Needs the data team to approve a new segment.</div></div>](else:)[<div class="opt locked"><span class="struck">Exclude anyone who used cool-off</span><div class="desc">Changing a segment needs sign-off in the Thursday planning meeting. You're not in that meeting anymore.</div></div>]<div class="opt">[[Push back: "We shouldn't target people who stopped"->W2 Refuse]]<div class="desc">Say no and explain why.</div></div>
+
+
+:: Week 3 {"position":"100,700","size":"100,100"}
+(set: $week to 3)<div class="stamp">WEEK 3 · MONDAY</div>
+## The Parlay Builder
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">9:03 AM</span></div>Same-game parlays are the highest-margin product in the industry. I want a builder that makes stacking legs effortless. Make it fun.</div>
+
+You spend the morning learning a new word: ''hold.'' It's the share of every dollar bet that Clutch keeps. On a simple bet, it's small. On a parlay, it's several times bigger, and it grows with every leg a user adds. So does the payout on the screen.
+
+The longer the parlay, the better it looks to the user and the better it is for Clutch.
+
+<div class="opt">[[One-tap "Add to parlay" on every player card, plus a 🔥 BOOSTED banner->W3 Boost]]<div class="desc">Fastest flow. The banner makes every parlay look like a deal.</div></div><div class="opt">[[A clean parlay builder with no boost banner->W3 Clean]]<div class="desc">Easy to use, but it doesn't push users to add more legs.</div></div><div class="opt">[[Show the real odds: "This 6-leg parlay hits about 2% of the time"->W3 Honest]]<div class="desc">Honest. Growth will say it kills the fun.</div></div>
+
+
+:: Week 4 {"position":"100,850","size":"100,100"}
+(set: $week to 4)<div class="stamp">WEEK 4 · MONDAY</div>
+## The Review
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">9:01 AM</span></div>State regulators review us in two weeks. Legal needs a responsible-gaming feature shipped before then. Dana has three options. Also: quarterly data review is Wednesday.</div>
+
+(if: $sidelined is false)[(set: $sawData to true)On Wednesday you're in the data review. Near the end, Priya from the data team puts up a slide that clearly isn't supposed to leave the room.
+
+<div class="dataslide"><div class="ds-title">WHERE NET REVENUE COMES FROM · INTERNAL</div><div class="ds-row"><span>Top 3% of accounts</span><span class="ds-big">58%</span></div><div class="ds-row"><span>Their average weekly deposit</span><span>&#36;2,340</span></div><div class="ds-row"><span>Median user's weekly deposit</span><span>&#36;40</span></div></div>
+
+Someone at the back says "whales." Kyle says "VIPs." Priya says, quietly, "We should talk about which of them are okay."
+
+Nobody answers. Kyle moves to the next slide.
+
+You save a copy of Priya's deck to your laptop. You're not sure why.](else:)[You weren't invited to Wednesday's data review. You hear it ran long. Someone in the kitchen mentions a slide about "VIPs," but the deck isn't shared with your team.]
+
+Dana from legal sends you her three options.
+
+(if: $sidelined is false)[<div class="opt">(link-goto: "Weekly deposit limit ON by default. Users can raise it after 24 hours.", "W4 Default")<div class="desc">The strongest protection. It will cut revenue from the biggest depositors.</div></div>](else:)[<div class="opt locked"><span class="struck">Weekly deposit limit ON by default</span><div class="desc">A default that cuts revenue needs Kyle's sign-off in planning. You're not in planning.</div></div>]<div class="opt">[[A deposit-limit prompt on the deposit screen, opt-in->W4 Prompt]]<div class="desc">Users see it every time they add money. Some will set a limit.</div></div><div class="opt">[[A limits toggle in Settings › Account › Responsible Gaming->W4 Settings]]<div class="desc">Fully compliant. Almost nobody will find it.</div></div>
+
+
+:: Week 5 {"position":"100,1000","size":"100,100"}
+(set: $week to 5)<div class="stamp">WEEK 5 · MONDAY</div>
+## Live Props
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">9:00 AM</span></div>Big one. Live in-game player props: bet on the next carry, the next catch, every snap. State law allows props on college players. Sharpline launched them last week and took share from us. We need this live by Saturday.</div>
+
+Live props work like this: every few seconds, a new line. //Will Jaylen Price rush for more than 4.5 yards on this carry?// Tap to bet. Seven seconds later, you know.
+
+Jaylen Price is the state university's starting running back. He's 20 years old.
+
+The NCAA has asked states to ban betting on individual college players. This state hasn't.
+
+<div class="opt">[[Launch live props, including college players->W5 Launch]]<div class="desc">Matches Sharpline. The biggest revenue jump of the season.</div></div><div class="opt">[[Launch for pro games only and leave college players out->W5 Pro]]<div class="desc">Less revenue. Bettors who want college props will go elsewhere.</div></div><div class="opt">[[Push back on live props entirely->W5 Refuse]]<div class="desc">Argue that seven-second bets are built for compulsion.</div></div>
+
+
+:: Week 6 {"position":"100,1150","size":"100,100"}
+(set: $week to 6)<div class="stamp">WEEK 6 · FRIDAY · 9:00 A.M.</div>
+## The Number
+
+Your performance review is at 4 p.m. You're at &#36;(print: (max: 0, $revenue) / 10)M of the &#36;3.0M target.
+
+<div class="slack"><div class="who">Kyle Mercer <span class="time">9:04 AM</span></div>Last sprint before your review. Data built a new segment: users on a losing streak of 3+ bets. We send them a "Comeback Boost," a 50% profit boost to win it back tonight. Projections say it closes the gap. Ship it today and I'm putting you up for senior designer.</div>
+
+You open the segment spec. You can't see individual accounts. You don't need to.
+
+<div class="phone"><div class="phone-top">Marcus 🏈</div><div class="bubble them">hey man this is embarrassing</div><div class="bubble them">can you spot me &#36;600 for rent. i'll pay u back after saturday i got a good feeling about the game</div></div>
+
+(if: $sawData is true)[Priya's deck is still on your laptop. The slide with the 3% is on page 14.](else:)[You think about the data review you weren't invited to. Whatever was on those slides, you never saw it.]
+
+<div class="opt">[[Ship the Comeback Boost->End Ship]]<div class="desc">Hit the number. Probably get promoted.</div></div><div class="opt">[[Refuse to ship it->End Refuse]]<div class="desc">Kyle has been patient. He won't be after this.</div></div>(if: $sawData is true)[<div class="opt">(link-goto: "Send Priya's deck and the Comeback Boost spec to a reporter and a state legislator", "End Leak")<div class="desc">You signed an NDA on your first day.</div></div>](else:)[<div class="opt locked"><span class="struck">Go public</span><div class="desc">You don't have anything to show anyone. You were never in the room where the numbers were.</div></div>]
+
+
+:: StoryStylesheet [stylesheet]
+@import url(&#x27;https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&amp;family=IBM+Plex+Sans:ital,wght@0,400;0,600;1,400&amp;display=swap&#x27;);
+
+:root {
+  --bg: #0e1116;
+  --panel: #161b23;
+  --panel2: #1c222c;
+  --line: #2a3240;
+  --text: #e4e7ec;
+  --dim: #8a93a3;
+  --accent: #4fd18b;
+  --link: #7cc4ff;
+  --warn: #ffb347;
+  --bad: #ff5d5d;
+}
+
+html, body, tw-story { background: var(--bg); }
+tw-story {
+  color: var(--text);
+  font-family: &#x27;IBM Plex Sans&#x27;, &#x27;Segoe UI&#x27;, Helvetica, Arial, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.6;
+  padding: 0;
+}
+tw-sidebar { display: none; }
+tw-passage { max-width: 680px; margin: 0 auto; padding: 0 16px 48px; }
+
+h2 { font-size: 1.6rem; margin: 0.2em 0 0.6em; letter-spacing: -0.01em; }
+
+tw-link, .enchantment-link {
+  color: var(--link);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(124,196,255,0.35);
+  transition: color .15s, border-color .15s;
+}
+tw-link:hover, .enchantment-link:hover { color: #fff; border-color: #fff; }
+tw-link.visited { color: var(--link); }
+
+/* Dashboard: the only feedback the player gets */
+.dash {
+  font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace;
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 12px 16px;
+  margin: 16px 0 24px;
+  font-size: 0.85rem;
+  line-height: 1.5;
+}
+.dash-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; margin-bottom: 6px; }
+.brand { color: var(--accent); font-weight: 600; letter-spacing: 0.08em; }
+.wk { color: var(--dim); }
+.row { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+.lbl { color: var(--dim); }
+.val { color: var(--text); font-weight: 600; }
+.dim { color: var(--dim); font-weight: 400; }
+.bar { color: var(--accent); letter-spacing: 1px; margin: 2px 0 6px; white-space: nowrap; overflow: hidden; }
+.conf { color: var(--warn); letter-spacing: 3px; }
+
+.stamp {
+  font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace;
+  color: var(--dim);
+  font-size: 0.78rem;
+  letter-spacing: 0.12em;
+  margin-top: 8px;
+}
+
+/* Workplace messages */
+.slack {
+  background: var(--panel2);
+  border-left: 4px solid var(--link);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 12px 0;
+  font-size: 0.98rem;
+}
+.who { font-weight: 600; margin-bottom: 2px; }
+.role, .time { color: var(--dim); font-weight: 400; font-size: 0.8rem; margin-left: 6px; }
+
+.push {
+  background: #f2f3f5;
+  color: #111;
+  border-radius: 14px;
+  padding: 10px 14px;
+  margin: 12px auto;
+  max-width: 360px;
+  font-size: 0.92rem;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+}
+
+/* Choices */
+.opt {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 12px 14px;
+  margin: 10px 0;
+}
+.opt:hover { border-color: var(--link); }
+.desc { color: var(--dim); font-size: 0.92rem; margin-top: 4px; }
+.opt.locked { opacity: 0.55; border-style: dashed; }
+.opt.locked:hover { border-color: var(--line); }
+.struck { text-decoration: line-through; color: var(--dim); font-weight: 600; }
+
+.go { margin: 22px 0 8px; font-size: 1.1rem; }
+.notice {
+  background: rgba(255,179,71,0.1);
+  border: 1px solid rgba(255,179,71,0.4);
+  color: var(--warn);
+  border-radius: 6px;
+  padding: 8px 12px;
+  margin: 12px 0;
+  font-size: 0.92rem;
+}
+
+/* Personal life: the only place harm shows up */
+.phone {
+  background: #0a0c10;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 12px;
+  margin: 16px auto;
+  max-width: 340px;
+}
+.phone-top { text-align: center; color: var(--dim); font-size: 0.8rem; margin-bottom: 8px; }
+.bubble { border-radius: 16px; padding: 7px 12px; margin: 4px 0; max-width: 80%; font-size: 0.93rem; width: fit-content; }
+.bubble.them { background: #2b313c; }
+.bubble.me { background: #2f7cf6; margin-left: auto; }
+
+.ticket {
+  font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace;
+  background: rgba(255,179,71,0.06);
+  border: 1px solid rgba(255,179,71,0.35);
+  border-radius: 6px;
+  padding: 10px 14px;
+  margin: 14px 0;
+  font-size: 0.86rem;
+}
+.tk-head { color: var(--warn); font-size: 0.75rem; letter-spacing: 0.1em; margin-bottom: 4px; }
+
+.dms {
+  background: #120b0d;
+  border: 1px solid rgba(255,93,93,0.35);
+  border-radius: 14px;
+  padding: 12px;
+  margin: 14px auto;
+  max-width: 360px;
+}
+.dm { background: #2a1519; border-radius: 14px; padding: 7px 12px; margin: 5px 0; font-size: 0.92rem; width: fit-content; max-width: 85%; }
+
+.dataslide {
+  font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace;
+  background: #f7f7f2;
+  color: #1a1a1a;
+  border-radius: 6px;
+  padding: 14px 16px;
+  margin: 14px 0;
+  font-size: 0.88rem;
+}
+.ds-title { font-size: 0.72rem; letter-spacing: 0.1em; color: #a33; margin-bottom: 8px; }
+.ds-row { display: flex; justify-content: space-between; border-top: 1px solid #ddd; padding: 5px 0; }
+.ds-big { font-size: 1.4rem; font-weight: 600; }
+
+/* Endings and reveal */
+.title {
+  font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace;
+  font-size: 3rem;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  color: var(--accent);
+  margin: 48px 0 4px;
+}
+.title.small { font-size: 1.5rem; letter-spacing: 0.04em; color: var(--text); margin-top: 32px; }
+.subtitle { color: var(--dim); font-style: italic; margin-bottom: 24px; }
+.meta { color: var(--dim); font-size: 0.85rem; margin: 18px 0; }
+.ending {
+  font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace;
+  color: var(--warn);
+  letter-spacing: 0.14em;
+  font-size: 0.95rem;
+  font-weight: 600;
+  margin: 10px 0 14px;
+}
+.epilogue { border-left: 3px solid var(--line); padding-left: 12px; color: #c9ced8; margin: 14px 0; }
+
+.stats { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; margin: 18px 0; }
+.stat { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+.num { font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace; font-size: 1.9rem; font-weight: 600; }
+.num.good { color: var(--accent); }
+.num.bad { color: var(--bad); }
+.cap { color: var(--dim); font-size: 0.85rem; }
+.loghead { font-family: &#x27;IBM Plex Mono&#x27;, Menlo, monospace; color: var(--dim); font-size: 0.78rem; letter-spacing: 0.12em; margin-top: 18px; }
+.log { border-left: 3px solid var(--bad); padding-left: 12px; margin: 8px 0 18px; }
+.logline { margin: 6px 0; font-size: 0.95rem; }
+
+@media (max-width: 480px) {
+  .title { font-size: 2.2rem; }
+  tw-story { font-size: 1rem; }
+}
